@@ -1418,6 +1418,16 @@ header.top h1{font-size:18px;font-weight:600;margin:0;}
   .u-form-sec-title{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:#0F1B33;margin-bottom:12px;}
   .u-sec-num{width:24px;height:24px;flex:none;border-radius:50%;background:#EEF3FB;color:#2846A8;font-size:12.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;}
   .u-form-grid{display:grid;gap:14px 16px;}
+  .u-edu-box{background:#EEF4FF;border:2px solid #2F5BD3;border-radius:12px;padding:14px 16px;transition:background .2s,border-color .2s;}
+  .u-edu-box label{color:#1E3A8A;font-weight:700;}
+  .u-edu-box select{font-size:15px;font-weight:700;color:#0F1B33;border-color:#2F5BD3;background-color:#fff;}
+  .u-edu-box.is-empty{background:#FFFAEB;border-color:#F79009;animation:uEduPulse 1.6s ease-in-out 3;}
+  .u-edu-box.is-empty label{color:#B54708;}
+  .u-edu-box.is-empty select{border-color:#F79009;}
+  .u-edu-note{font-size:12.5px;margin-top:6px;color:#344054;}
+  .u-edu-box.is-empty .u-edu-note{color:#B54708;font-weight:600;}
+  @keyframes uEduPulse{0%,100%{box-shadow:0 0 0 0 rgba(247,144,9,0)}50%{box-shadow:0 0 0 6px rgba(247,144,9,.22)}}
+
   .u-grid-name{grid-template-columns:180px minmax(0,1fr) minmax(0,1fr);}
   .u-grid-2{grid-template-columns:repeat(2,minmax(0,1fr));}
   .u-grid-3{grid-template-columns:repeat(3,minmax(0,1fr));}
@@ -1885,7 +1895,7 @@ setTimeout(function () {
             </div>
           </div>
           <div class="u-form-sec">
-            <div class="u-form-sec-title"><span class="u-sec-num">2</span>ข้อมูลราชการและการศึกษา</div>
+            <div class="u-form-sec-title"><span class="u-sec-num">2</span>ข้อมูลข้าราชการ</div>
             <div class="u-form-grid u-grid-2">
         <div class="field" id="f-id">
           <label>เลขประจำตัวข้าราชการ (10 หลัก)</label>
@@ -1893,22 +1903,17 @@ setTimeout(function () {
           <div class="field-note">ใช้ตรวจสอบกับฐานข้อมูลกำลังพล</div>
           <div class="error">ต้องเป็นตัวเลข 10 หลัก</div>
         </div>
-        <div class="field" id="f-edutype">
-          <label>ประเภทการศึกษา</label>
-          <select id="in-edutype">
-            <option value="">เลือกประเภทการศึกษา</option>
-            <option value="abroad">ต่างประเทศ</option>
-            <option value="domestic-rtaf">ในประเทศ ทุน ทอ.</option>
-            <option value="domestic-private">ในประเทศ ทุนส่วนตัว</option>
-            <option value="pilot">ศิษย์การบิน</option>
-          </select>
-          <div class="error">กรุณาเลือกประเภทการศึกษา</div>
+        <div class="field" id="f-email">
+          <label>อีเมล (บัญชี Google ที่ใช้เข้าสู่ระบบ)</label>
+          <input type="email" id="in-email" readonly>
+          <div class="field-note">แก้ไขไม่ได้ - เจ้าหน้าที่จะส่งผลการตรวจสอบเอกสารมาทางอีเมลนี้</div>
+          <div class="error">รูปแบบอีเมลไม่ถูกต้อง</div>
         </div>
             </div>
           </div>
           <div class="u-form-sec">
             <div class="u-form-sec-title"><span class="u-sec-num">3</span>การติดต่อ</div>
-            <div class="u-form-grid u-grid-3">
+            <div class="u-form-grid u-grid-2">
         <div class="field" id="f-phone">
           <label>เบอร์โทรศัพท์</label>
           <input type="text" id="in-phone" maxlength="10" inputmode="numeric" placeholder="0800000000">
@@ -1920,11 +1925,22 @@ setTimeout(function () {
           <div class="field-note">รูปแบบเบอร์ภายใน เช่น 2-1055 (ไม่บังคับกรอก)</div>
           <div class="error">รูปแบบไม่ถูกต้อง เช่น 2-1055</div>
         </div>
-        <div class="field" id="f-email">
-          <label>อีเมล (บัญชี Google ที่ใช้เข้าสู่ระบบ)</label>
-          <input type="email" id="in-email" readonly>
-          <div class="field-note">แก้ไขไม่ได้ - เจ้าหน้าที่จะส่งผลการตรวจสอบเอกสารมาทางอีเมลนี้</div>
-          <div class="error">รูปแบบอีเมลไม่ถูกต้อง</div>
+            </div>
+          </div>
+          <div class="u-form-sec">
+            <div class="u-form-sec-title"><span class="u-sec-num">4</span>การศึกษา</div>
+            <div class="u-form-grid">
+        <div class="field u-edu-box" id="f-edutype">
+          <label for="in-edutype">ประเภทการศึกษาของสัญญาฉบับนี้</label>
+          <select id="in-edutype" onchange="updateEduHighlight()">
+            <option value="">เลือกประเภทการศึกษา</option>
+            <option value="abroad">ต่างประเทศ</option>
+            <option value="domestic-rtaf">ในประเทศ ทุน ทอ.</option>
+            <option value="domestic-private">ในประเทศ ทุนส่วนตัว</option>
+            <option value="pilot">ศิษย์การบิน</option>
+          </select>
+          <div class="field-note u-edu-note" id="edu-note"></div>
+          <div class="error">กรุณาเลือกประเภทการศึกษา</div>
         </div>
             </div>
           </div>
@@ -3346,6 +3362,23 @@ function hydrateSubmission(result) {
     formExtraFiles: parseJsonSafe(s.formExtraFiles, [])
   };
 }
+var EDU_TYPE_HINT = {
+  'abroad': 'ศึกษาต่อต่างประเทศ — ใช้ผู้ค้ำประกัน 3 ราย',
+  'domestic-rtaf': 'ศึกษาในประเทศด้วยทุน ทอ. — ใช้ผู้ค้ำประกัน 1 ราย',
+  'domestic-private': 'ศึกษาในประเทศด้วยทุนส่วนตัว — ใช้ผู้ค้ำประกัน 1 ราย',
+  'pilot': 'ศิษย์การบิน — สัญญาเข้าเป็นศิษย์การบินและสัญญาค้ำประกันเป็นไฟล์เดียว'
+};
+// ประเภทการศึกษากำหนดรายการเอกสารและจำนวนผู้ค้ำ — เน้นให้เห็นชัด โดยเฉพาะตอนเริ่มสัญญาฉบับใหม่
+function updateEduHighlight() {
+  var sel = document.getElementById('in-edutype'), box = document.getElementById('f-edutype'), note = document.getElementById('edu-note');
+  if (!sel || !box || !note) return;
+  var v = sel.value, isNew = typeof state !== 'undefined' && state && !state.subId;
+  box.classList.toggle('is-empty', !v);
+  if (!v) note.textContent = isNew
+    ? '⚠ สัญญาฉบับใหม่ — กรุณาเลือกประเภทการศึกษาให้ตรงกับสัญญาฉบับนี้ (ระบบไม่คัดลอกจากสัญญาเดิม)'
+    : '⚠ กรุณาเลือกประเภทการศึกษาให้ตรงกับสัญญาฉบับนี้';
+  else note.textContent = (EDU_TYPE_HINT[v] || '') + ' · รายการเอกสารในขั้นที่ 2–3 จะเปลี่ยนตามประเภทที่เลือก';
+}
 function fillFormFromState() {
   var titleSel = document.getElementById('in-title');
   var LEGACY_RANK = {'จ.อ.ต.': 'จ.ต.', 'จ.อ.ท.': 'จ.ท.', 'จ.อ.อ.': 'จ.อ.', 'จ.อ.ต.หญิง': 'จ.ต.หญิง', 'จ.อ.ท.หญิง': 'จ.ท.หญิง', 'จ.อ.อ.หญิง': 'จ.อ.หญิง'};
@@ -3371,6 +3404,7 @@ function fillFormFromState() {
   var trLink = document.getElementById('tr-link-wrap');
   if (trLink) trLink.style.display = state.subId ? 'none' : '';
   document.getElementById('in-edutype').value = state.personal.eduType || '';
+  updateEduHighlight();
   document.getElementById('in-phone').value = state.personal.phone || '';
   document.getElementById('in-work-phone').value = state.personal.workPhone || '';
   document.getElementById('in-email').value = currentUser ? currentUser.email : state.personal.email || '';
