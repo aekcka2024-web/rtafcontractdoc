@@ -110,6 +110,7 @@
   .adlg-head h3{margin:0 0 4px;font-size:16px;font-weight:700;color:var(--navy);}
   .adlg-head p{margin:0;font-size:13.5px;color:var(--steel);line-height:1.45;}
   .adlg-body{padding:16px 22px;}
+  #adlg-body{white-space:pre-line;}
   .adlg-body .field{margin-bottom:12px;}
   .adlg-body .field:last-child{margin-bottom:0;}
   .adlg-foot{padding:10px 22px 18px;display:flex;justify-content:flex-end;gap:10px;}
@@ -1324,7 +1325,7 @@ header.top h1{font-size:18px;font-weight:600;margin:0;}
   .u-ghost{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid rgba(255,255,255,.28);background:transparent;color:#fff;font-size:13.5px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;}
   .u-ghost:hover{background:rgba(255,255,255,.12);}
   .u-stepcard{background:#fff;border-radius:16px;padding:16px 20px;margin:-68px 0 16px;box-shadow:0 1px 2px rgba(15,27,51,.06),0 8px 24px rgba(15,27,51,.08);display:flex;gap:20px;align-items:center;flex-wrap:wrap;position:relative;}
-  .u-stepcard .steps{flex:1 1 520px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0;padding:0;border:none;background:none;}
+  .u-stepcard .steps{flex:1 1 620px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:0;padding:0;border:none;background:none;}
   .u-stepcard .step{min-height:56px;display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;cursor:pointer;border:none;background:transparent;flex-direction:row;text-align:left;}
   .u-stepcard .step::before,.u-stepcard .step::after{display:none !important;}
   .u-stepcard .step:hover{background:#F5F7FB;}
@@ -1364,6 +1365,12 @@ header.top h1{font-size:18px;font-weight:600;margin:0;}
   .u-group-note{font-size:12.5px;color:#4A5772;}
   .u-group-count{margin-left:auto;font-size:12.5px;color:#4A5772;}
   .u-group .pilot-nospouse{margin:12px 20px 4px;}
+  .u-draft-lead{margin:6px 0 12px;color:#344054;line-height:1.7;}
+  .u-draft-steps{margin:0 0 16px 20px;padding:0;line-height:1.9;color:#1D2939;}
+  .u-draft-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:8px 0 12px;}
+  .u-draft-open{font-size:15px;padding:12px 22px;}
+  .u-draft-note{font-size:13px;color:#475467;}
+  .u-draft-skip{font-size:13px;color:#667085;border-top:1px dashed #E4E7EC;padding-top:10px;}
   .u-card{background:#fff;border-radius:16px;padding:18px 20px;box-shadow:0 1px 2px rgba(15,27,51,.06);}
   .u-card-title{font-size:15px;font-weight:700;color:#0F1B33;}
   .u-tips{margin:12px 0 0;padding-left:18px;font-size:13.5px;color:#33405C;line-height:1.7;}
@@ -1418,6 +1425,8 @@ header.top h1{font-size:18px;font-weight:600;margin:0;}
   .u-form-sec-title{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:#0F1B33;margin-bottom:12px;}
   .u-sec-num{width:24px;height:24px;flex:none;border-radius:50%;background:#EEF3FB;color:#2846A8;font-size:12.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;}
   .u-form-grid{display:grid;gap:14px 16px;}
+  .u-edu-pill{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;background:#EEF4FF;border:1.5px solid #2F5BD3;color:#1E3A8A;font-size:12.5px;}
+  .u-edu-pill.is-empty{background:#FFFAEB;border-color:#F79009;color:#B54708;font-weight:600;}
   .u-edu-box{background:#EEF4FF;border:2px solid #2F5BD3;border-radius:12px;padding:14px 16px;transition:background .2s,border-color .2s;}
   .u-edu-box label{color:#1E3A8A;font-weight:700;}
   .u-edu-box select{font-size:15px;font-weight:700;color:#0F1B33;border-color:#2F5BD3;background-color:#fff;}
@@ -1458,7 +1467,7 @@ header.top h1{font-size:18px;font-weight:600;margin:0;}
   .u-submit-card{position:sticky;top:16px;}
   .u-bar{height:8px;border-radius:999px;margin:6px 0 12px;background:#E6EAF2;}
   .u-bar > div{background:#2846A8;border-radius:999px;}
-  #panel-4 .progress-label{font-size:13px;color:#33405C;margin-top:10px;}
+  #panel-5 .progress-label{font-size:13px;color:#33405C;margin-top:10px;}
   .u-ready{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-direction:column;gap:8px;font-size:13.5px;}
   .u-ready li{display:flex;align-items:center;gap:8px;}
   .u-ready-dot{width:22px;height:22px;border-radius:50%;flex:none;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;}
@@ -1826,9 +1835,10 @@ setTimeout(function () {
   <div class="u-stepcard">
     <div class="steps">
       <div class="step" data-step="1" onclick="goStep(1)" role="button" tabindex="0"><span class="num">1</span><span class="label"><small>ขั้นที่ 1</small>ข้อมูล</span></div>
-      <div class="step" data-step="2" onclick="goStep(2)" role="button" tabindex="0"><span class="num">2</span><span class="label"><small>ขั้นที่ 2</small>เอกสาร</span></div>
-      <div class="step" data-step="3" onclick="goStep(3)" role="button" tabindex="0"><span class="num">3</span><span class="label"><small>ขั้นที่ 3</small>ผู้ค้ำประกัน</span></div>
-      <div class="step" data-step="4" onclick="goStep(4)" role="button" tabindex="0"><span class="num">4</span><span class="label"><small>ขั้นที่ 4</small>ส่งเอกสาร</span></div>
+      <div class="step" data-step="2" onclick="goStep(2)" role="button" tabindex="0"><span class="num">2</span><span class="label"><small>ขั้นที่ 2</small>จัดทำสัญญา</span></div>
+      <div class="step" data-step="3" onclick="goStep(3)" role="button" tabindex="0"><span class="num">3</span><span class="label"><small>ขั้นที่ 3</small>เอกสาร</span></div>
+      <div class="step" data-step="4" onclick="goStep(4)" role="button" tabindex="0"><span class="num">4</span><span class="label"><small>ขั้นที่ 4</small>ผู้ค้ำประกัน</span></div>
+      <div class="step" data-step="5" onclick="goStep(5)" role="button" tabindex="0"><span class="num">5</span><span class="label"><small>ขั้นที่ 5</small>ส่งเอกสาร</span></div>
     </div>
     <div class="u-ring" id="u-ring">
       <svg width="64" height="64" viewBox="0 0 36 36" role="img" aria-label="ความคืบหน้าการส่งเอกสาร">
@@ -1962,12 +1972,51 @@ setTimeout(function () {
     <div class="nav-buttons u-nav">
       <span></span>
       <span class="u-nav-note">บันทึกข้อมูลเมื่อกดถัดไป</span>
-      <button class="primary" onclick="goStep(2)">ถัดไป: เอกสาร</button>
+      <button class="primary" onclick="goStep(2)">ถัดไป: จัดทำสัญญา</button>
     </div>
   </div>
 
-  <!-- STEP 2 -->
+  <!-- STEP 2: จัดทำร่างสัญญาและสัญญาค้ำประกัน (เปิดระบบทำสัญญาออนไลน์ — เชื่อมด้วยบัญชี Google เดียวกัน) -->
   <div class="panel" id="panel-2">
+    <div class="u-layout">
+      <section class="u-main">
+        <div class="u-card u-draft-card">
+          <div class="u-card-title">จัดทำร่างสัญญาและสัญญาค้ำประกัน</div>
+          <p class="u-draft-lead">ใช้ระบบทำสัญญาออนไลน์กรอกข้อมูล แล้วพิมพ์สัญญาและสัญญาค้ำประกันออกมาลงนาม ระบบจะเข้าสู่ระบบให้อัตโนมัติด้วยบัญชี Google ที่ท่านใช้อยู่ <strong id="draft-email"></strong></p>
+          <ol class="u-draft-steps">
+            <li><strong>กดปุ่ม "เปิดระบบทำสัญญาออนไลน์"</strong> ระบบจะเปิดในแท็บใหม่</li>
+            <li>กรอกข้อมูลผู้ทำสัญญา คู่สมรส ผู้ค้ำประกัน พยาน และวันทำสัญญา แล้ว<strong>บันทึกสัญญา</strong> (สร้างได้หลายฉบับ แก้ไขภายหลังได้)</li>
+            <li>เลือกแบบผนวกที่ต้องใช้ แล้ว<strong>พรีวิวและพิมพ์ / ดาวน์โหลด PDF</strong></li>
+            <li><strong>ลงนามให้ครบ</strong>ทุกฝ่าย (ผู้ทำสัญญา คู่สมรส ผู้ค้ำประกัน พยาน)</li>
+            <li><strong>สแกนเป็นไฟล์ PDF</strong> แล้วกลับมาที่หน้านี้ กด "ถัดไป" เพื่อแนบในขั้นที่ 3</li>
+          </ol>
+          <div class="u-draft-actions">
+            <button type="button" class="primary u-draft-open" id="btn-open-draft" onclick="openDraftSystem()">เปิดระบบทำสัญญาออนไลน์ ↗</button>
+            <span class="u-draft-note" id="draft-open-note"></span>
+          </div>
+          <div class="u-draft-skip">มีสัญญาที่ลงนามแล้ว? กด <button type="button" class="link-btn" onclick="goStep(3)">ข้ามไปแนบเอกสาร</button> ได้เลย</div>
+        </div>
+      </section>
+      <aside class="u-side">
+        <div class="u-card">
+          <div class="u-card-title">ข้อควรทราบ</div>
+          <ul class="u-tips">
+            <li>ข้อมูลในระบบทำสัญญาผูกกับบัญชี Google นี้ เปิดกลับมาแก้ไขได้ทุกเมื่อจากปุ่มด้านซ้าย</li>
+            <li>สัญญาที่จัดทำไม่ได้ส่งเข้าระบบนี้อัตโนมัติ ต้องลงนามแล้วแนบไฟล์ในขั้นที่ 3</li>
+            <li>ถ้าหน้าต่างไม่เปิด ให้อนุญาต pop-up ของเว็บนี้ในเบราว์เซอร์</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+    <div class="nav-buttons u-nav">
+      <button class="secondary" onclick="goStep(1)">ย้อนกลับ</button>
+      <span class="u-nav-note">ทำสัญญาเสร็จแล้ว กดถัดไปเพื่อแนบเอกสาร</span>
+      <button class="primary" onclick="goStep(3)">ถัดไป: แนบเอกสาร</button>
+    </div>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="panel" id="panel-3">
     <div class="u-layout">
       <section class="u-main">
         <div class="u-group">
@@ -1999,14 +2048,14 @@ setTimeout(function () {
 </aside>
     </div>
     <div class="nav-buttons u-nav">
-      <button class="secondary" onclick="goStep(1)">ย้อนกลับ</button>
+      <button class="secondary" onclick="goStep(2)">ย้อนกลับ</button>
       <span class="u-nav-note">บันทึกอัตโนมัติทุกครั้งที่อัปโหลด</span>
-      <button class="primary" onclick="goStep(3)">ถัดไป: ผู้ค้ำประกัน</button>
+      <button class="primary" onclick="goStep(4)">ถัดไป: ผู้ค้ำประกัน</button>
     </div>
   </div>
 
-  <!-- STEP 3 -->
-  <div class="panel" id="panel-3">
+  <!-- STEP 4 -->
+  <div class="panel" id="panel-4">
     <div class="u-layout">
       <section class="u-main">
         <div class="u-step-title" id="guarantor-step-title">เอกสารของผู้ค้ำประกัน</div>
@@ -2032,14 +2081,14 @@ setTimeout(function () {
 </aside>
     </div>
     <div class="nav-buttons u-nav">
-      <button class="secondary" onclick="goStep(2)">ย้อนกลับ</button>
+      <button class="secondary" onclick="goStep(3)">ย้อนกลับ</button>
       <span class="u-nav-note">บันทึกอัตโนมัติทุกครั้งที่อัปโหลด</span>
-      <button class="primary" onclick="goStep(4)">ถัดไป: ส่งเอกสาร</button>
+      <button class="primary" onclick="goStep(5)">ถัดไป: ส่งเอกสาร</button>
     </div>
   </div>
 
-  <!-- STEP 4 -->
-  <div class="panel" id="panel-4">
+  <!-- STEP 5 -->
+  <div class="panel" id="panel-5">
     <div class="u-layout">
       <section class="u-main">
         <div class="u-card">
@@ -2048,7 +2097,7 @@ setTimeout(function () {
           <button type="button" class="link-btn u-edit-link" onclick="goStep(1)">แก้ไขข้อมูล</button>
         </div>
         <div class="u-group">
-          <div class="u-group-head"><span class="rv-owner own-contractor">เอกสารของผู้ทำสัญญา</span><button type="button" class="link-btn u-edit-link u-head-link" onclick="goStep(2)">ไปที่เอกสาร</button></div>
+          <div class="u-group-head"><span class="rv-owner own-contractor">เอกสารของผู้ทำสัญญา</span><button type="button" class="link-btn u-edit-link u-head-link" onclick="goStep(3)">ไปที่เอกสาร</button></div>
           <ul class="summary-list u-sum" id="summary-docs-contractor"></ul>
         </div>
         <div class="u-group sec-contractor-spouse">
@@ -2070,7 +2119,7 @@ setTimeout(function () {
       </aside>
     </div>
     <div class="nav-buttons u-nav">
-      <button class="secondary" onclick="goStep(3)">ย้อนกลับ</button>
+      <button class="secondary" onclick="goStep(4)">ย้อนกลับ</button>
       <span class="u-nav-note">ตรวจข้อมูลแล้วกด "ส่งเอกสาร" ด้านขวา</span>
       <span></span>
     </div>
@@ -2089,7 +2138,7 @@ setTimeout(function () {
         <div><span class="u-sec-num">3</span>พิมพ์รายงานสรุป ลงนาม และส่งพร้อมเอกสารตัวจริง</div>
       </div>
       <div class="u-done-actions">
-        <button class="secondary" onclick="goStep(2)">กลับไปดูสถานะ/อัปโหลดเพิ่มเติม</button>
+        <button class="secondary" onclick="goStep(3)">กลับไปดูสถานะ/อัปโหลดเพิ่มเติม</button>
         <button class="primary" onclick="openUserReport()">พิมพ์รายงานสรุปเพื่อลงนาม</button>
       </div>
     </div>
@@ -2828,19 +2877,19 @@ function updateStickyBar(step) {
   var next = document.getElementById('sticky-next');
   if(step === 1) {
     if(back) back.style.display='none';
-    if(next) { next.textContent='ถัดไป: เอกสาร'; next.className='primary'; }
-  } else if(step === 4) {
+    if(next) { next.textContent='ถัดไป: จัดทำสัญญา'; next.className='primary'; }
+  } else if(step === 5) {
     if(back) { back.style.display=''; back.textContent='← ย้อนกลับ'; }
     if(next) { next.textContent='ส่งเอกสาร'; next.className='primary'; }
   } else {
     if(back) { back.style.display=''; back.textContent='← ย้อนกลับ'; }
-    if(next) { next.textContent=(step === 2 ? 'ถัดไป: ผู้ค้ำประกัน' : 'ถัดไป: ส่งเอกสาร'); next.className='primary'; }
+    if(next) { next.textContent=(step === 2 ? 'ถัดไป: แนบเอกสาร' : step === 3 ? 'ถัดไป: ผู้ค้ำประกัน' : 'ถัดไป: ส่งเอกสาร'); next.className='primary'; }
   }
   bar.style.display='';
 }
 function stickyBack() { if(_stickyStep>1) goStep(_stickyStep-1); }
 function stickyNext() {
-  if(_stickyStep===4) finalizeSubmission();
+  if(_stickyStep===5) finalizeSubmission();
   else goStep(_stickyStep+1);
 }
 
@@ -3374,10 +3423,11 @@ function updateEduHighlight() {
   if (!sel || !box || !note) return;
   var v = sel.value, isNew = typeof state !== 'undefined' && state && !state.subId;
   box.classList.toggle('is-empty', !v);
+  if (document.getElementById('contract-number-line')) renderContractNumberLine();
   if (!v) note.textContent = isNew
     ? '⚠ สัญญาฉบับใหม่ — กรุณาเลือกประเภทการศึกษาให้ตรงกับสัญญาฉบับนี้ (ระบบไม่คัดลอกจากสัญญาเดิม)'
     : '⚠ กรุณาเลือกประเภทการศึกษาให้ตรงกับสัญญาฉบับนี้';
-  else note.textContent = (EDU_TYPE_HINT[v] || '') + ' · รายการเอกสารในขั้นที่ 2–3 จะเปลี่ยนตามประเภทที่เลือก';
+  else note.textContent = (EDU_TYPE_HINT[v] || '') + ' · รายการเอกสารในขั้นที่ 3–4 จะเปลี่ยนตามประเภทที่เลือก';
 }
 function fillFormFromState() {
   var titleSel = document.getElementById('in-title');
@@ -3661,6 +3711,7 @@ function renderPilotNoSpouseToggle(g) {
 }
 var pendingStepAfterConsent = null;
 var savedPersonalKey = null;
+var savedEduType = '';
 function personalKey(p) {
   return JSON.stringify([p.title, p.first, p.last, p.eduType, p.phone, p.workPhone || '']);
 }
@@ -3696,12 +3747,80 @@ function saveOfficialIdThenGo(n) {
     showToast('แก้ไขเลขประจำตัวไม่สำเร็จ: ' + (err && err.message ? err.message : err), 'error');
   }).updateOfficialId(SESSION, state.subId, state.personal.officialId, '');
 }
+// ---------- ยืนยันประเภทการศึกษา ----------
+function eduDocIdsFor(e) {
+  var ids = {};
+  [].concat(contractorDocsFor(e), contractorSpouseDocsFor(e)).forEach(function (d) { ids[d.id] = 1; });
+  activeGuarantors(e).forEach(function (g) {
+    [].concat(g.docs, guarantorSpouseDocsFor(g, e)).forEach(function (d) { ids[d.id] = 1; });
+  });
+  return ids;
+}
+// คืน true = ไปต่อได้เลย; false = เปิดหน้าต่างยืนยันแล้ว (กดยืนยันจะเรียก goStep(n) ซ้ำ)
+function confirmEduTypeThen(n) {
+  var e = state.personal.eduType, label = EDU_TYPE_LABEL[e] || e;
+  // 1) สัญญาฉบับใหม่: ยืนยันประเภทการศึกษาก่อนเริ่ม
+  if (!state.subId) {
+    if (state._eduConfirmed === e) return true;
+    showConfirm('ยืนยันประเภทการศึกษาของสัญญาฉบับนี้',
+      'สัญญาฉบับนี้เป็นประเภท: "' + label + '"\n' + (EDU_TYPE_HINT[e] || '') +
+      '\n\nประเภทการศึกษากำหนดรายการเอกสารและจำนวนผู้ค้ำประกันที่ต้องส่ง กรุณาตรวจให้ตรงกับสัญญาที่จะทำ',
+      'ถูกต้อง ดำเนินการต่อ', function () { state._eduConfirmed = e; goStep(n); });
+    return false;
+  }
+  // 2) สัญญาเดิม: เปลี่ยนประเภทหลังอัปโหลดเอกสารแล้ว -> เตือนเอกสารที่จะไม่แสดง
+  if (!savedEduType || e === savedEduType || state._eduChangeOk === e) return true;
+  var keep = eduDocIdsFor(e), docs = state.documents || {}, uploaded = 0, hidden = [];
+  Object.keys(docs).forEach(function (id) {
+    if (!docs[id] || docs[id].status !== 'uploaded') return;
+    uploaded++;
+    if (!keep[id]) {
+      var m = findDocMeta(id), g = /^(gs?)([1-3])_/.exec(id);
+      var who = g ? (g[1] === 'gs' ? 'คู่สมรสผู้ค้ำคนที่ ' : 'ผู้ค้ำคนที่ ') + g[2] + ': ' : /^cs/.test(id) ? 'คู่สมรสผู้ทำสัญญา: ' : '';
+      hidden.push(who + (m && m.name ? m.name : id));
+    }
+  });
+  if (!uploaded) return true;
+  showConfirm('เปลี่ยนประเภทการศึกษา?',
+    'เปลี่ยนจาก "' + (EDU_TYPE_LABEL[savedEduType] || savedEduType) + '" เป็น "' + label + '"\n' + (EDU_TYPE_HINT[e] || '') +
+    '\n\nสัญญานี้อัปโหลดเอกสารไปแล้ว ' + uploaded + ' รายการ รายการเอกสารและจำนวนผู้ค้ำจะเปลี่ยนตามประเภทใหม่' +
+    (hidden.length ? '\n\nเอกสารที่อัปโหลดแล้วแต่จะไม่แสดงในประเภทใหม่ (' + hidden.length + '):\n• ' + hidden.slice(0, 8).join('\n• ') + (hidden.length > 8 ? '\n…' : '') : '') +
+    '\n\nถ้าเลือกผิด ให้กด "ยกเลิก" แล้วเลือกประเภทเดิม',
+    'เปลี่ยนประเภท', function () { state._eduChangeOk = e; goStep(n); }, true);
+  return false;
+}
+// ---------- ขั้นที่ 2: เปิดระบบทำสัญญาออนไลน์ (ส่งตัวตนด้วยโทเคนใช้ครั้งเดียว) ----------
+function renderDraftStep() {
+  var em = document.getElementById('draft-email');
+  if (em) em.textContent = currentUser && currentUser.email ? '(' + currentUser.email + ')' : '';
+}
+function openDraftSystem() {
+  var btn = document.getElementById('btn-open-draft'), note = document.getElementById('draft-open-note');
+  // เปิดแท็บไว้ก่อนทันที (กันเบราว์เซอร์บล็อก pop-up) แล้วค่อยใส่ลิงก์เมื่อได้โทเคน
+  var w = null;
+  try { w = window.open('', '_blank'); } catch (e) { w = null; }
+  if (w) { try { w.document.write('<p style="font-family:sans-serif;padding:24px">กำลังเปิดระบบทำสัญญาออนไลน์...</p>'); } catch (e) {} }
+  btn.disabled = true; note.textContent = 'กำลังเตรียมการเข้าสู่ระบบ...';
+  var p = state.personal || {};
+  callApi('createDraftHandoff', [SESSION, {title: p.title || '', first: p.first || '', last: p.last || ''}]).then(function (r) {
+    btn.disabled = false;
+    if (w && !w.closed) { w.location.href = r.url; note.textContent = 'เปิดในแท็บใหม่แล้ว — ทำสัญญาเสร็จ กลับมาที่หน้านี้'; }
+    else {
+      note.innerHTML = 'เบราว์เซอร์บล็อกหน้าต่างใหม่ — <a href="' + escapeHtml(r.url) + '" target="_blank" rel="noopener">กดที่นี่เพื่อเปิด</a> (ลิงก์ใช้ได้ 10 นาที)';
+    }
+  }).catch(function (err) {
+    btn.disabled = false; note.textContent = '';
+    if (w && !w.closed) w.close();
+    showToast('เปิดระบบทำสัญญาไม่สำเร็จ: ' + (err && err.message ? err.message : err), 'error', 6000);
+  });
+}
 function goStep(n) {
   if (n >= 2) {
     if (!validatePersonal()) {
       showStep(1);
       return;
     }
+    if (!confirmEduTypeThen(n)) return;
     if (!state.subId) {
       pendingStepAfterConsent = n;
       openConsentModal();
@@ -3722,7 +3841,7 @@ function savePersonalThenGo(n) {
   showLoading('กำลังบันทึกข้อมูลผู้ทำสัญญา...');
   gsRun().withSuccessHandler(function (res) {
     hideLoading();
-    savedPersonalKey = personalKey(state.personal);
+    savedPersonalKey = personalKey(state.personal); savedEduType = state.personal.eduType || '';
     savedOfficialId = state.personal.officialId;
     if (res && res.matchReset) state.matchResult = null;
     showStep(n);
@@ -3745,13 +3864,14 @@ function showStep(n) {
     s.classList.toggle('active', stepNum === n);
     s.classList.toggle('done', stepNum < n);
   });
-  if (n === 2) {
+  if (n === 2) renderDraftStep();
+  if (n === 3) {
     renderDocList('doc-list-contractor', contractorDocsFor(state.personal.eduType));
     renderDocList('doc-list-contractor-spouse', contractorSpouseDocsFor(state.personal.eduType));
     showContractorSpouseSection(state.personal.eduType);
   }
-  if (n === 3) renderGuarantorStep();
-  if (n === 4) renderSummary();
+  if (n === 4) renderGuarantorStep();
+  if (n === 5) renderSummary();
   window.scrollTo({
     top: 0,
     behavior: 'smooth'
@@ -3841,7 +3961,7 @@ function confirmCreateSubmission() {
     state.createdAt = row.createdAt;
     state.consentedAt = row.consentedAt;
     state.submittedAt = row.submittedAt;
-    savedPersonalKey = personalKey(state.personal);
+    savedPersonalKey = personalKey(state.personal); savedEduType = state.personal.eduType || '';
     savedOfficialId = state.personal.officialId;
     document.getElementById('in-id').readOnly = true;
     closeConsentModal();
@@ -3947,7 +4067,7 @@ function resumeContract(contractId) {
   gsRun().withSuccessHandler(function (result) {
     hideLoading();
     state = hydrateSubmission(result);
-    savedPersonalKey = personalKey(state.personal);
+    savedPersonalKey = personalKey(state.personal); savedEduType = state.personal.eduType || '';
     savedOfficialId = state.personal.officialId;
     fillFormFromState();
     closeContractPicker();
@@ -4152,7 +4272,7 @@ function openUserReport() {
 function closeUserReport() {
   document.getElementById('app-user').classList.remove('u-doc-mode');
   document.getElementById('panel-user-report').classList.remove('active');
-  showStep(4);
+  showStep(5);
 }
 function logout() {
   var done = function () {
@@ -4177,10 +4297,10 @@ function restoreUserNav(nav) {
     hideLoading();
     if (!result) { checkForExistingContracts(); return; }
     state = hydrateSubmission(result);
-    savedPersonalKey = personalKey(state.personal);
+    savedPersonalKey = personalKey(state.personal); savedEduType = state.personal.eduType || '';
     savedOfficialId = state.personal.officialId;
     fillFormFromState();
-    showStep(nav.step >= 1 && nav.step <= 4 ? nav.step : 1);
+    showStep(nav.step >= 1 && nav.step <= 5 ? nav.step : 1);
   }).withFailureHandler(function () {
     hideLoading();
     checkForExistingContracts();
@@ -7541,14 +7661,18 @@ function renderContractNumberLine() {
   var el = document.getElementById('contract-number-line');
   if (!el) return;
   var p = state.personal || {};
+  var selEdu = document.getElementById('in-edutype');
+  var eduNow = (selEdu && selEdu.value) || p.eduType;
+  var eduPill = EDU_TYPE_LABEL[eduNow] ? '<span class="u-edu-pill">ประเภท: <strong>' + escapeHtml(EDU_TYPE_LABEL[eduNow]) + '</strong></span>'
+    : '<span class="u-edu-pill is-empty">ยังไม่ได้เลือกประเภทการศึกษา</span>';
   if (state.contractNumber) {
     el.className = 'contract-number-line u-chips';
     el.innerHTML = '<span class="det-chip det-chip-no">' + escapeHtml(formatContractNumber(state)) + '</span>' +
       '<span class="det-chip">ฉบับที่ ' + (state.personalSeq || 1) + ' ของท่าน</span>' +
-      (EDU_TYPE_LABEL[p.eduType] ? '<span class="type-pill t-' + dashTypeKey(p.eduType) + '">' + escapeHtml(EDU_TYPE_LABEL[p.eduType]) + '</span>' : '');
+      eduPill;
   } else {
     el.className = 'contract-number-line u-chips pending';
-    el.innerHTML = '<span class="det-chip">ยังไม่มีเลขที่สัญญา — ระบบออกเลขให้อัตโนมัติเมื่อบันทึกข้อมูลครั้งแรก</span>';
+    el.innerHTML = '<span class="det-chip">ยังไม่มีเลขที่สัญญา — ระบบออกเลขให้อัตโนมัติเมื่อบันทึกข้อมูลครั้งแรก</span>' + eduPill;
   }
   var name = [p.title, p.first, p.last].filter(Boolean).join(' ');
   document.getElementById('u-hello').textContent = 'สวัสดี ' + (name || (currentUser && (currentUser.displayName || currentUser.email)) || '');
@@ -7595,7 +7719,7 @@ function renderUserProgress() {
   document.getElementById('u-alert').innerHTML = html;
 }
 function uGotoDoc(docId) {
-  var step = /^g/.test(docId) ? 3 : 2;
+  var step = /^g/.test(docId) ? 4 : 3;
   if (!document.getElementById('panel-' + step).classList.contains('active')) goStep(step);
   setTimeout(function () {
     var b = document.getElementById('doc-badge-' + docId);
@@ -7663,7 +7787,7 @@ function renderSummary() {
     var c1 = document.createElement('div');
     c1.className = 'u-group';
     c1.innerHTML = '<div class="u-group-head"><span class="rv-owner own-guarantor">ผู้ค้ำประกันคนที่ ' + g.n + '</span>' +
-      '<button type="button" class="link-btn u-edit-link u-head-link" onclick="goStep(3)">ไปที่เอกสาร</button></div><ul class="summary-list u-sum" id="summary-g' + g.n + '"></ul>';
+      '<button type="button" class="link-btn u-edit-link u-head-link" onclick="goStep(4)">ไปที่เอกสาร</button></div><ul class="summary-list u-sum" id="summary-g' + g.n + '"></ul>';
     var c2 = document.createElement('div');
     c2.className = 'u-group';
     c2.innerHTML = '<div class="u-group-head"><span class="rv-owner own-gspouse">คู่สมรสผู้ค้ำประกันคนที่ ' + g.n + '</span></div><ul class="summary-list u-sum" id="summary-gs' + g.n + '"></ul>';
